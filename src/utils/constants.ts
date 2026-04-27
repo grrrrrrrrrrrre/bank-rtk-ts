@@ -1,5 +1,7 @@
-export const names = ['Braavos', 'Reverlands', '3rdtown']
+export const names = ['Braavos', 'Reverlands', 'Westerlands', 'Crownlands']
 
-export const getRandomIndex = (max) => {
-    return Math.floor(Math.random() * max);
+export const getRandomIndex = (bound: number) => {
+    return Math.trunc(Math.random() * bound);
 }
+
+export const getBackName = (index: number) => ({name: names[index]})

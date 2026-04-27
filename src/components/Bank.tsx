@@ -1,16 +1,17 @@
 import {memo} from "react";
 
 interface BankProps {
-    info: { name: string }
+    index: number
+    info: (index: number) => {name: string}
 }
 
-const Bank = ({info}: BankProps) => {
+const Bank = ({index, info}: BankProps) => {
 
-    console.log('Rendered Bank component with info: ', info.name)
+    console.log('Rendered Bank component with info: ', info(index).name)
 
     return (
         <div>
-            <h1 className={'font-bold text-8xl text-[gold]'}>Iron Bank of {info.name}</h1>
+            <h1 className={'font-bold text-8xl text-[gold]'}>Iron Bank of { info(index).name}</h1>
         </div>
     );
 };
